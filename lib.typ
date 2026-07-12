@@ -16,7 +16,18 @@
     margin: (x: 2.5cm, y: 3cm),
     numbering: "1",
   )
-  set text(font: ("New Computer Modern", "Hiragino Mincho ProN"), lang: "ja", size: 11pt)
+  set text(
+    font: (
+      "New Computer Modern",      // 欧文（数式・英数字）
+      "Hiragino Mincho ProN",     // 日本語（macOS）
+      "YuMincho",                 // 日本語（Windows / macOS）
+      "Yu Mincho",
+      "Noto Serif CJK JP",        // 日本語（Linux / CI・フォールバック）
+      "Harano Aji Mincho",        // 日本語（原ノ味明朝）
+    ),
+    lang: "ja",
+    size: 11pt,
+  )
 
   // 2. 見出し設定
   set heading(numbering: "1.1")
