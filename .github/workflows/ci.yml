@@ -25,13 +25,19 @@ jobs:
       - name: Setup Typst
         uses: typst-community/setup-typst@v4
 
-      - name: Compile main.typ
-        run: typst compile main.typ main.pdf
+      - name: Compile all themes
+        run: |
+          mkdir -p dist
+          for dir in themes/*/; do
+            name=$(basename "$dir")
+            echo "Compiling theme: $name"
+            typst compile --root . "${dir}main.typ" "dist/${name}.pdf"
+          done
 
-      - name: Upload PDF artifact
+      - name: Upload PDF artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: main-pdf
-          path: main.pdf
+          name: theme-pdfs
+          path: dist/*.pdf
           if-no-files-found: error

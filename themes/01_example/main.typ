@@ -1,10 +1,10 @@
-#import "lib.typ": *
+#import "../../lib.typ": *
 
 #show: conf.with(
-  title: "解析学 講義ノート",
+  title: "サンプルテーマ",
   authors: ("数学 太郎",),
 )
 
-// 各章を読み込む
+// このテーマに属する章を読み込む
 #include "chapters/01_example.typ"
 // #include "chapters/02_next_chapter.typ"

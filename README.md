@@ -9,7 +9,7 @@ Typst 用の数学講義ノート・レポート作成テンプレートです�
 - **相互参照**: 定理番号や数式番号へのリンク (`@label`)
 - **目に優しい配色**: パステルカラーを用いた定理・定義ブロック
 - **日本語対応**: 原ノ味明朝/ヒラギノ明朝 + CJK Spacer（日本語と英数字の間の自動スペース）
-- **ディレクトリ構成**: 章ごとにファイルを分割して管理しやすい構成
+- **テーマごとの分割**: `themes/` 以下でテーマ単位にファイルを分け、テーマごとに独立した PDF を生成
 
 ## 🚀 使い方
 
@@ -24,16 +24,72 @@ GitHub 右上の **"Use this template"** ボタンをクリックし、新しい
 - **VS Code (推奨):** 拡張機能 [Tinymist](https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist) をインストール。
 - **CLI:** [Typst 公式](https://github.com/typst/typst)の手順に従いインストール。
 
-### 3. 執筆ガイド
+### 3. ディレクトリ構成
 
-`chapters/` フォルダ内に `.typ` ファイルを作成し、`main.typ` で `#include` します。
+テーマ（トピック）ごとに 1 つの PDF を生成する構成です。
+
+```
+lib.typ                          # 共通スタイル・定理環境（全テーマで共有）
+themes/
+  01_example/                    # 1 テーマ = 1 ディレクトリ = 1 PDF
+    main.typ                     # テーマのエントリ（conf 設定＋章の include）
+    chapters/
+      01_example.typ             # テーマ内の章
+  02_another_theme/              # テーマを増やすときはディレクトリを追加
+    main.typ
+    chapters/
+      ...
+```
+
+新しいテーマを追加するには、`themes/` 以下に上記と同じ構成のディレクトリを作成します。
+各テーマの `main.typ` は次のようになります。
+
+```typst
+#import "../../lib.typ": *
+
+#show: conf.with(
+  title: "テーマのタイトル",
+  authors: ("著者名",),
+)
+
+#include "chapters/01_example.typ"
+```
+
+テーマ内の章ファイル（`themes/<theme>/chapters/*.typ`）からは `lib.typ` を次のように参照します。
+
+```typst
+#import "../../../lib.typ": *
+```
+
+### 4. コンパイル
+
+各テーマは独立した PDF としてコンパイルします（リポジトリのルートを `--root` に指定します）。
+
+```bash
+# 単一テーマ
+typst compile --root . themes/01_example/main.typ dist/01_example.pdf
+
+# 全テーマ
+mkdir -p dist
+for dir in themes/*/; do
+  name=$(basename "$dir")
+  typst compile --root . "${dir}main.typ" "dist/${name}.pdf"
+done
+```
+
+GitHub Actions（`.github/workflows/ci.yml`）でも全テーマを自動でコンパイルし、
+生成された PDF を `theme-pdfs` アーティファクトとしてアップロードします。
+
+### 5. 執筆ガイド
+
+各テーマの `chapters/` フォルダ内に `.typ` ファイルを作成し、テーマの `main.typ` で `#include` します。
 
 #### 定理・定義の書き方
 
 `lib.typ` をインポートすることで、以下の環境が使えます。
 
 ```typst
-#import "../lib.typ": *
+#import "../../../lib.typ": *
 
 // タイトルあり、ラベルあり
 #theorem(title: "平均値の定理", lab: <mean_value>)[
@@ -71,7 +127,7 @@ $e^(i pi) = -1$ <euler>
 各章のファイルを開いている際に「参照エラー」等が出る場合は、Tinymist の設定で **Pin Main File** を行ってください。
 
 1.  VS Code 下部のステータスバーにある `detached` などをクリック
-2.  `main.typ` を選択
+2.  執筆中のテーマの `main.typ`（例: `themes/01_example/main.typ`）を選択
 
 ## 📄 ライセンス
 
