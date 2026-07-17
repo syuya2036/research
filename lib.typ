@@ -58,6 +58,23 @@
   // これがないと、定理の周りに余計な隙間ができたり、標準の図表番号が出てしまいます
   show figure.where(kind: "theorem-env"): it => it.body
 
+  // 数式への参照は、参照位置ではなく数式のある位置の章・節番号で表示する
+  // （numbering クロージャ内の context は参照位置で評価されるため、
+  //   これがないと別の章から参照したとき番号がずれる）
+  show ref: it => {
+    let el = it.element
+    if el != none and el.func() == math.equation {
+      let loc = el.location()
+      let h = counter(heading).at(loc)
+      let c = if h.len() > 0 { h.at(0) } else { 0 }
+      let s = if h.len() > 1 { h.at(1) } else { 0 }
+      let n = counter(math.equation).at(loc).at(0)
+      link(loc, "Equation (" + str(c) + "." + str(s) + "." + str(n) + ")")
+    } else {
+      it
+    }
+  }
+
   // 4. タイトルページの描画
   align(center)[
     #v(6em)
