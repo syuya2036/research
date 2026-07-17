@@ -82,6 +82,62 @@
 - Pan, Zhang, Zhao, Han. "Route to Reason: Adaptive Routing for LLM and Reasoning Strategy Selection." 2025. arXiv:2505.19435.
 - Ding, Mallick, Zhang, Wang, Madrigal, Hipolito Garcia, Xia, Lakshmanan, Wu, Rühle. "BEST-Route: Adaptive LLM Routing with Test-Time Optimal Compute." ICML 2025. arXiv:2506.22716.
 
+== マルチターン・強化学習によるルーティング（第8・10章）
+
+- Zhang ら. "Router-R1: Teaching LLMs Multi-Round Routing and Aggregation via Reinforcement Learning." NeurIPS 2025. arXiv:2506.09033.
+- Xu ら. "SeqRoute: Global Budget-Aware Sequential LLM Routing via Offline Reinforcement Learning." 2026. arXiv:2605.25424.
+- "MTRouter: Cost-Aware Multi-Turn LLM Routing with History–Model Joint Embeddings." 2026. arXiv:2604.23530.
+- "From Myopic Selection to Long-Horizon Awareness: Sequential LLM Routing for Multi-Turn Dialogue." 2026. arXiv:2604.12385.
+- "HierRouter: Coordinated Routing of Specialized Large Language Models via Reinforcement Learning." 2025. arXiv:2511.09873.
+- "ReCal: Reward Calibration for RL-based LLM Routing." 2026. arXiv:2606.12479.
+
+== オンライン適応・限定フィードバック下のルーティング（第8章）
+
+- Panda, Magazine, Devaguptapu, Takemori, Sharma. "Adaptive LLM Routing under Budget Constraints (PILOT)." EMNLP 2025 Findings. arXiv:2508.21141.
+- Chiang, Ishida ら. "LLM Routing with Dueling Feedback." 2025. arXiv:2510.00841.
+- Woisetschläger, Mammadli, Zhang, Wang. "Cost-Optimal LLM Routing with Limited User Feedback under User Satisfaction Guarantees." 2026. arXiv:2606.19376.
+- "Learning to Route and Schedule LLMs from User Retrials via Contextual Queueing Bandits." 2026. arXiv:2602.02061.
+- "From Sampled Outcomes to Capability Distributions: Rethinking Supervision for LLM Routing." 2026. arXiv:2606.06924.
+- "Is Escalation Worth It? A Decision-Theoretic Characterization of LLM Cascades." 2026. arXiv:2605.06350.
+
+== 言語フィードバックの学習理論・IGL（第9・11章）
+
+- Xu, Nie, Zheng, Modi, Swaminathan, Cheng. "Provably Learning from Language Feedback." 2025. arXiv:2506.10341.
+- Xie, Langford, Mineiro, Momennejad. "Interaction-Grounded Learning." ICML 2021. arXiv:2106.04887.
+- Xie ら. "Interaction-Grounded Learning with Action-inclusive Feedback." NeurIPS 2022. arXiv:2206.08364.
+- "Interaction-Grounded Learning for Contextual Markov Decision Processes with Personalized Feedback." 2026. arXiv:2602.08307.
+
+== 構造的バンディット・部分観測ゲームの理論（第9・11章）
+
+- Mannor, Shamir. "From Bandits to Experts: On the Value of Side-Observations." NeurIPS 2011.
+- Alon, Cesa-Bianchi, Dekel, Koren. "Online Learning with Feedback Graphs: Beyond Bandits." COLT 2015.
+- Jun, Willett, Wright, Nowak. "Bilinear Bandits with Low-rank Structure." ICML 2019. arXiv:1901.02470.
+- Faury, Abeille, Calauzènes, Fercoq. "Improved Optimistic Algorithms for Logistic Bandits." ICML 2020. arXiv:2002.07530.
+- Bartók, Pál, Szepesvári. "Toward a Classification of Finite Partial-Monitoring Games." ALT 2010 / TCS 2014. arXiv:1102.2041.
+- Bartók, Foster, Pál, Rakhlin, Szepesvári. "Partial Monitoring — Classification, Regret Bounds, and Algorithms." Mathematics of Operations Research 2014.
+- Lattimore, Szepesvári. "An Information-Theoretic Approach to Minimax Regret in Partial Monitoring." COLT 2019.
+- Lattimore ら. "Cleaning up the Neighborhood: A Full Classification for Adversarial Partial Monitoring." ALT 2019. arXiv:1805.09247.
+
+== 確率最短経路（SSP）のオンライン学習（第10章）
+
+- Rosenberg, Cohen, Mansour, Kaplan. "Near-optimal Regret Bounds for Stochastic Shortest Path." ICML 2020. arXiv:2002.09869.
+- Cohen, Efroni, Mansour, Rosenberg. "Minimax Regret for Stochastic Shortest Path." NeurIPS 2021. arXiv:2103.13056.
+- Tarbouriech, Zhou, Du, Pirotta, Valko, Lazaric. "Stochastic Shortest Path: Minimax, Parameter-Free and Towards Horizon-Free Regret (EB-SSP)." NeurIPS 2021. arXiv:2104.11186.
+
+== MNAR・選択バイアス（第11章）
+
+- Schnabel, Swaminathan, Singh, Chandak, Joachims. "Recommendations as Treatments: Debiasing Learning and Evaluation." ICML 2016.
+- Wang, Zhang, Sun, Qi. "Doubly Robust Joint Learning for Recommendation on Data Missing Not at Random." ICML 2019.
+- "Correcting Selection Bias in Sparse User Feedback for Large Language Model Quality Estimation: A Multi-Agent Hierarchical Bayesian Approach." 2026. arXiv:2605.12177.
+
+== 人間コスト・委譲・確認質問（第10章）
+
+- Mozannar, Sontag. "Consistent Estimators for Learning to Defer to an Expert." ICML 2020. arXiv:2006.01862.
+- "Modeling Future Conversation Turns to Teach LLMs to Ask Clarifying Questions." 2024. arXiv:2410.13788.
+- "Structured Uncertainty guided Clarification for LLM Agents." 2025. arXiv:2511.08798.
+- Kuhn, Gal, Farquhar. "CLAM: Selective Clarification for Ambiguous Questions with Generative Language Models." 2022. arXiv:2212.07769.
+- "Learning to Ask: When LLM Agents Meet Unclear Instruction." 2024. arXiv:2409.00557.
+
 #v(1em)
 #line(length: 100%, stroke: 0.5pt)
 #v(0.5em)
